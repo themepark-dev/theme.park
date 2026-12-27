@@ -1,0 +1,2 @@
+# Standalone copy for images that do not support DOCKER_MODS. The mod image uses the s6 service.
+root/etc/cont-init.d
