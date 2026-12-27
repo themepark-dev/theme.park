@@ -336,6 +336,32 @@ steps; Git ignore rules alone do not control the published files.
 The application Dockerfiles copy specific asset paths, which exclude these
 development files. Keep tooling changes separate from CSS fixes for review.
 
+## Docker mods
+
+Each `docker-mods/<app>` folder has two copies of the startup script.
+LinuxServer images run the s6 service, `init-mod-themepark/run`. The
+`etc/cont-init.d/98-themepark` copy is for images that do not support
+`DOCKER_MODS`, such as Hotio. `themes.json`, `fetch.sh` and the setup docs link to
+that copy, so do not move or delete it.
+
+A `.dockerignore` in each mod folder keeps `etc/cont-init.d` out of the mod image.
+Add the same file to a new mod. LinuxServer's mod script deleted that folder until
+version 3.20261207. Without the `.dockerignore`, later versions run both copies.
+If the copy is not executable, SWAG exits with code 1 because it sets
+`S6_BEHAVIOUR_IF_STAGE2_FAILS=2`. See
+[issue 749](https://github.com/themepark-dev/theme.park/issues/749).
+
+To test a mod without publishing it, set `DOCKER_MODS=<name>` and
+`DOCKER_MODS_SIDELOAD=true`, then mount a tar of the built image at
+`/mods/<name>.tar`. If you make the tar with `docker export`, first remove
+`etc/hosts`, `etc/resolv.conf`, `etc/hostname`, `etc/mtab`, `dev`, `proc` and `sys`
+from it. The empty `etc/resolv.conf` breaks DNS in the test container, and mod
+downloads then fail.
+
+SWAG waits forever if it cannot get a certificate, which hides later startup
+errors. For a local test, put a self-signed `fullchain.pem` and `privkey.pem` in
+`/config/etc/letsencrypt/live/<URL>/` before the first start.
+
 ## Component libraries and CSS modules
 
 Bazarr's Mantine update replaced the old `bazarr-*` classes, but retained public
