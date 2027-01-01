@@ -31,7 +31,10 @@ Replace private values before you publish a screenshot or use `--bind 0.0.0.0`.
    tpSnapshotAll([
      ["Dashboard", "/Dashboard"],
      ["Share", "/Shares/Share?name=appdata"],
-     ["Docker", "/Docker", { wait: 16000 }],
+     ["Docker", "/Docker", { wait: 16000, before: async (w) => {
+       w.document.querySelector(".compose-stack-toggle-all").click(); // expand the Compose stacks
+       await new Promise((done) => setTimeout(done, 8000));
+     } }],
      ["AppDetails", "/Apps", { wait: 8000, before: (w) => w.document.querySelector(".ca_holder .ca_backgroundClickable").click() }],
    ]);
    ```
@@ -115,6 +118,11 @@ variable controls it.
 - Some variables are set on `.Theme--black:root`, and stable CA sets its palette after
   the custom CSS. Put those in the `:root[class*="Theme--"]` block. It has a
   higher specificity.
+- When you make a variable see-through, check what is behind the element. Release
+  1.25.0 cleared `--dynamix-tablesorter-tbody-row-bg-color`. Expanded Compose stacks
+  then showed the light `--dynamix-sb-body-bg-color` of the row behind them, and the
+  text was unreadable. The saved Docker page had its stacks collapsed, so nobody saw it.
+  Expand rows and open popups before you save a page.
 - Plugin stylesheets load after the custom CSS. A rule with the same
   specificity needs `!important`.
 

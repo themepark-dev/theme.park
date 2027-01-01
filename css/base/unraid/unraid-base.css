@@ -71,6 +71,19 @@
     --dynamix-awesomplete-list-bg-color: var(--tp-surface-color);
     --dynamix-awesomplete-list-bg-from-color: var(--tp-surface-color);
     --dynamix-awesomplete-list-before-bg-color: var(--tp-surface-color);
+
+    /* Shadowbox popups. Unraid keeps these light in every base theme. The Compose plugin
+       uses them for expanded stacks, code blocks and status messages. */
+    --dynamix-sb-message-bg-color: color-mix(in srgb, var(--text) 8%, transparent);
+    --dynamix-sb-message-text-color: var(--text);
+    --dynamix-sb-message-link-color: var(--link-color);
+    --dynamix-sb-title-bg-color: var(--tp-border-color);
+    --dynamix-sb-title-text-color: var(--alt-text-color);
+    --dynamix-sb-wrapper-bg-color: var(--tp-surface-color);
+    --dynamix-sb-wrapper-border-color: var(--tp-border-color);
+    --dynamix-sb-wrapper-text-color: var(--text);
+    --dynamix-sb-body-bg-color: color-mix(in srgb, var(--text) 8%, transparent);
+    --dynamix-sb-body-text-color: var(--text);
 }
 
 /* Unraid and its plugins set these per base theme, so :root alone loses. */
@@ -744,6 +757,13 @@ span .maxPerPage {
 #searchBox,
 .searchSubmit {
     background: var(--transparency-light-05) !important;
+}
+
+/* Compose plugin. The table behind these is already shaded. More layers make the text hard to read. */
+#compose_stacks tbody tr.stack-details-row.stack-details-row,
+#compose_stacks .compose-ct-table,
+#compose_stacks tbody tr.compose-stack-row-alt > td {
+    background: transparent !important;
 }
 
 /* CA category menu and Show More cards. The phone menu covers the page, so it stays solid. */
