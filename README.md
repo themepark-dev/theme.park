@@ -152,7 +152,7 @@
 </td>
 <td>
 <p><a href="https://docs.theme-park.dev/themes/portainer"><img src="https://docs.theme-park.dev/site_assets/portainer/logo.png" alt="" width="48" height="48" /></a></p>
-<p><a href="https://docs.theme-park.dev/themes/portainer">Portainer</a></p>
+<p><a href="https://docs.theme-park.dev/themes/portainer">Portainer (Deprecated)</a></p>
 </td>
 <td>
 <p><a href="https://docs.theme-park.dev/themes/pihole"><img src="https://docs.theme-park.dev/site_assets/pihole/logo.png" alt="" width="48" height="48" /></a></p>
@@ -226,7 +226,7 @@
 </td>
 <td>
 <p><a href="https://docs.theme-park.dev/themes/gitea"><img src="https://docs.theme-park.dev/site_assets/gitea/logo.png" alt="" width="48" height="48" /></a></p>
-<p><a href="https://docs.theme-park.dev/themes/gitea">Gitea</a></p>
+<p><a href="https://docs.theme-park.dev/themes/gitea">Gitea (Deprecated)</a></p>
 </td>
 <td>
 <p><a href="https://docs.theme-park.dev/themes/unraid"><img src="https://docs.theme-park.dev/site_assets/unraid/logo.png" alt="" width="48" height="48" /></a></p>
