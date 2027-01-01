@@ -754,7 +754,7 @@
           }
         }
       },
-      "base_css": "https://develop.theme-park.dev/css/base/unraid/unraid-base.css?sha=f57e563dcf98e866fdbc33f1b3246ed3"
+      "base_css": "https://develop.theme-park.dev/css/base/unraid/unraid-base.css?sha=6e52d8c5f35e9d88e7ca596cf281260d"
     },
     "uptime-kuma": {
       "addons": {},
