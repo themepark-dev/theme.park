@@ -80,6 +80,24 @@
     --vm-machines-file-tree-background: var(--tp-surface-color);
     --useredit-dropbox-bg-color: var(--transparency-dark-25);
     --useredit-dropbox-border-color: var(--tp-border-color);
+    --useradd-dropbox-bg-color: var(--transparency-dark-25);
+    --useradd-dropbox-border-color: var(--tp-border-color);
+    --add-vm-background: transparent;
+    --add-vm-border: var(--tp-border-color);
+    --cpu-box-background: transparent;
+    --cpu-box-border: var(--tp-border-color);
+    --dashstats-pie-after-bg-color: var(--tp-surface-color);
+    --gui-search-search-box-background-color: var(--tp-surface-color);
+    --gui-search-search-box-text-color: var(--text);
+    --input-dfm-filter-bg-color: var(--tp-surface-color);
+    --input-dfm-target-filetree-bg-color: var(--tp-surface-color);
+    --input-dfm-target-text-color: var(--text);
+    --dynamix-sweet-alert-icon-bg-color: transparent;
+    --dynamix-ui-dropdownchecklist-color: var(--text);
+    --dynamix-ui-dropdownchecklist-color-alt1: var(--tp-surface-color);
+    --dynamix-ui-dropdownchecklist-color-alt2: var(--tp-border-color);
+    --dynamix-tablesorter-thead-th-text-color: var(--text);
+    --dynamix-tooltipster-sidetip-arrow-bg-color: var(--tp-surface-color);
     --dynamix-jquery-ui-text-color: var(--text);
     --dynamix-jquery-ui-border-color: var(--tp-border-color);
     --dynamix-jquery-ui-header-background: var(--tp-surface-color);
@@ -188,6 +206,17 @@ pre {
     color: var(--text) !important;
 }
 
+/* Unraid's default header text is dark, for its light header. :where() keeps the specificity at
+   zero, so the header text colors in Display Settings still win. */
+:where(:root) {
+    --header-text-primary: var(--text-hover);
+    --header-text-secondary: var(--text);
+}
+
+#header strong {
+    color: inherit;
+}
+
 #header .block {
     background: var(--transparency-dark-20);
     border-radius: 0px 0px 0px 25px;
@@ -202,6 +231,59 @@ pre {
 .unapi .header-update-status:hover {
     color: var(--button-text-hover) !important;
     background: var(--button-color-hover) !important;
+}
+
+/* Unraid's newer components: the user menu, notifications, Update OS, Registration and Log Viewer.
+   They put these values inside hsl(), so each one is the "from <color> h s l" part of hsl().
+   Browsers without that syntax keep Unraid's own colors. */
+@supports (color: hsl(from red h s l)) {
+    :root[class*="Theme--"] .unapi.unapi {
+        --tp-raised-color: color-mix(in srgb, var(--text) 12%, var(--tp-surface-color));
+        --tp-outline-color: color-mix(in srgb, var(--text) 22%, var(--tp-surface-color));
+        --tp-quiet-text-color: color-mix(in srgb, var(--text) 75%, var(--tp-surface-color));
+        /* Black or white, whichever reads best on the accent color */
+        --tp-accent-text-color: oklch(from rgb(var(--accent-color)) calc((.68 - l) * 1000) 0 0);
+
+        --background: from var(--tp-surface-color) h s l;
+        --card: from var(--tp-surface-color) h s l;
+        --popover: from var(--tp-surface-color) h s l;
+        --muted: from var(--tp-raised-color) h s l;
+        --secondary: from var(--tp-raised-color) h s l;
+        --accent: from var(--tp-raised-color) h s l;
+        --border: from var(--tp-outline-color) h s l;
+        --input: from var(--tp-outline-color) h s l;
+        --foreground: from var(--text) h s l;
+        --card-foreground: from var(--text) h s l;
+        --popover-foreground: from var(--text) h s l;
+        --secondary-foreground: from var(--text) h s l;
+        --accent-foreground: from var(--text) h s l;
+        --muted-foreground: from var(--tp-quiet-text-color) h s l;
+        --primary: from rgb(var(--accent-color)) h s l;
+        --primary-foreground: from var(--tp-accent-text-color) h s l;
+        --ring: from rgb(var(--accent-color)) h s l;
+
+        --ui-bg: var(--tp-surface-color);
+        --ui-bg-muted: var(--tp-raised-color);
+        --ui-bg-elevated: var(--tp-raised-color);
+        --ui-bg-accented: var(--tp-outline-color);
+        --ui-border: var(--tp-outline-color);
+        --ui-border-muted: var(--tp-outline-color);
+        --ui-border-accented: var(--tp-outline-color);
+        --ui-text: var(--text);
+        --ui-text-toned: var(--text);
+        --ui-text-highlighted: var(--text-hover);
+        --ui-text-muted: var(--tp-quiet-text-color);
+        --ui-text-dimmed: var(--tp-quiet-text-color);
+        --ui-primary: rgb(var(--accent-color));
+    }
+
+    :root[class*="Theme--"] .unapi .text-primary {
+        color: var(--link-color);
+    }
+
+    :root[class*="Theme--"] .unapi .border-gray-200 {
+        border-color: var(--tp-outline-color);
+    }
 }
 
 .nav-tile {
@@ -524,6 +606,80 @@ div.tab [type=radio]+label {
     -o-background-size: auto, cover;
 }
 
+/* Syslog lines, log filters and plugin warnings. Unraid puts these on pastel backgrounds. */
+span:is(.error, .warn, .system, .array, .login) {
+    color: color-mix(in srgb, var(--tp-log-color) 35%, var(--text));
+    background-color: color-mix(in srgb, var(--tp-log-color) 20%, var(--tp-surface-color));
+}
+
+span.error { --tp-log-color: #f0000c; }
+span.warn { --tp-log-color: #e68a00; }
+span.system { --tp-log-color: #0099ff; }
+span.array { --tp-log-color: #4f8a10; }
+span.login { --tp-log-color: #d63301; }
+
+/* Tailscale exit node list. Select2 loads after this file, so :root is there to win. */
+:root .select2-container--default .select2-selection--single {
+    background-color: transparent;
+    border-color: var(--tp-border-color);
+}
+
+:root .select2-container--default .select2-selection--single .select2-selection__rendered,
+:root li.select2-results__option {
+    color: var(--text);
+}
+
+:root .select2-dropdown {
+    background-color: var(--tp-surface-color);
+    border-color: var(--tp-border-color);
+}
+
+:root .select2-container--default .select2-results__option[aria-selected="true"] {
+    background-color: var(--tp-border-color);
+}
+
+:root .select2-container--default .select2-results__option--highlighted[aria-selected] {
+    color: var(--button-text-hover);
+    background-color: var(--button-color-hover);
+}
+
+/* Docker label injector plugin */
+:root .choices__inner {
+    background-color: transparent;
+    border-color: var(--tp-border-color);
+}
+
+:root .choices__input {
+    color: var(--text);
+    background-color: transparent;
+}
+
+/* NerdTools plugin. It has fixed black rows in Unraid's dark base themes. */
+:root table[id^="tblPackages"] tbody tr:nth-child(odd),
+:root table[id^="tblPackages"] .tablesorter-filter-row td {
+    background-color: transparent;
+}
+
+:root table[id^="tblPackages"] tbody tr:nth-child(even) {
+    background-color: var(--transparency-dark-25);
+}
+
+:root table[id^="tblPackages"] .tablesorter-headerRow,
+:root table[id^="tblPackages"] .tablesorter-filter-row {
+    background-color: var(--tp-surface-color);
+}
+
+:root table[id^="tblPackages"] .tablesorter-filter {
+    color: var(--text);
+    background-color: transparent;
+    border-color: var(--tp-border-color);
+}
+
+/* CA Auto Turbo Write Mode headings */
+font[color="purple"] {
+    color: var(--link-color);
+}
+
 /* CA */
 hr {
 
@@ -829,6 +985,11 @@ div.tabs {
 
 .dropdown-menu a {
     color: var(--text) !important;
+}
+
+.dropdown-menu .nav-header {
+    color: var(--text-hover) !important;
+    background: var(--transparency-light-10) !important;
 }
 
 .dropdown-menu .divider {
