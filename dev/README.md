@@ -43,6 +43,10 @@ Its sweep script screenshots every main view, modal and Config page. Its notes
 cover the Glitter 5 `--clr-*` variables, which keep Glitter Light's colors
 wherever the base CSS leaves them unmapped.
 
+The [Unraid setup](unraid/README.md) saves pages from a real server, because Unraid
+has no container image. It serves them with local CSS and lists elements that still
+have a stock color.
+
 ## Development logins
 
 Use `admin` / `admin` for disposable app logins, as requested by the maintainer.
@@ -181,6 +185,20 @@ and verification scope. Let the maintainer decide whether that investment fits
 continued support. Do not silently deprecate the app or present a partial
 sidebar patch as restored support. Keep the working local setup and findings
 available for that decision.
+
+### Deprecated themes
+
+When the maintainer deprecates a theme, add an empty `.deprecated` file to
+`css/base/<app>/`. This moves the app from `applications` to `deprecated` in
+`themes.json` and removes it from the home page.
+
+`themes.py` keeps the base CSS but stops generating `<app>/<theme>.css`.
+Test in a clean directory. A reused Docker volume can still contain files
+from a previous build.
+
+Mark the theme as deprecated in the root README. In `tp-docs`, move its
+`mkdocs.yml` entry to the deprecated group. Set `deprecated = True` on the
+app page and remove instructions that use the missing files.
 
 ## Background checks
 
