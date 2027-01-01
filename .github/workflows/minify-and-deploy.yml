@@ -90,7 +90,27 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           exclude_assets: 'dev,AGENTS.md'
       - name: Clear CF Cache
+        if: ${{ github.ref == 'refs/heads/master' || github.event.inputs.branch == 'master' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_CACHE_PURGE }}
+          CLOUDFLARE_ZONE_ID: ${{ vars.CLOUDFLARE_ZONE_ID }}
         run: |
-          curl -X GET "https://api.cloudflare.com/client/v4/user/tokens/verify" \
-          -H "Authorization: Bearer ${{ secrets.CLOUDFLARE_CACHE_PURGE }}" \
-          -H "Content-Type:application/json"
+          if [ -z "$CLOUDFLARE_ZONE_ID" ]; then
+            echo "::error::Set the repository variable CLOUDFLARE_ZONE_ID to the zone ID of theme-park.dev."
+            exit 1
+          fi
+          # Wait until GitHub Pages serves the new files. If the purge runs first, Cloudflare caches the old files again.
+          commit="$(gh api "repos/$GITHUB_REPOSITORY/commits/live" --jq .sha)"
+          for _ in {1..60}; do
+            build="$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + " " + .status' || true)"
+            case "$build" in "$commit built" | "$commit errored") break ;; esac
+            sleep 10
+          done
+          if [ "$build" != "$commit built" ]; then
+            echo "::error::GitHub Pages did not publish $commit. Last build: $build. The cache was not cleared."
+            exit 1
+          fi
+          curl -sS --fail-with-body "https://api.cloudflare.com/client/v4/zones/$CLOUDFLARE_ZONE_ID/purge_cache" \
+            -H "Authorization: Bearer $CLOUDFLARE_TOKEN" \
+            --json '{"hosts":["theme-park.dev"]}'
