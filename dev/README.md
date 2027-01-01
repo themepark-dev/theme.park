@@ -43,6 +43,10 @@ Its sweep script screenshots every main view, modal and Config page. Its notes
 cover the Glitter 5 `--clr-*` variables, which keep Glitter Light's colors
 wherever the base CSS leaves them unmapped.
 
+The [Unraid setup](unraid/README.md) saves pages from a real server, because Unraid
+has no container image. It serves them with local CSS and lists elements that still
+have a stock color.
+
 ## Development logins
 
 Use `admin` / `admin` for disposable app logins, as requested by the maintainer.
