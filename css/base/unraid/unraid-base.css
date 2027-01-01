@@ -920,7 +920,7 @@ span .maxPerPage {
     background: var(--transparency-light-05) !important;
 }
 
-/* Show More cards in CA */
+/* CA category menu and Show More cards. The phone menu covers the page, so it stays solid. */
 .ca_homeTemplates .ca_homeMoreCard {
     background: var(--transparency-dark-25) !important;
 }
@@ -930,7 +930,6 @@ span .maxPerPage {
     background: var(--transparency-dark-45) !important;
 }
 
-/* CA category menu. The phone menu covers the page, so it stays solid while it is open. */
 @media (min-width: 768px) {
     .menuItems:not(.menuShowing) {
         background: transparent !important;
