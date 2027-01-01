@@ -51,6 +51,13 @@ without more options. For a host name, add `--host <name>`.
 
 Docker and Apps load their lists after the page. If a copy is empty, increase `wait`.
 
+Do not save `/Tools/Vars`. It prints the session cookie. Settings pages can hold keys
+and passwords in their fields, so clear those before you share a saved page.
+
+Unraid puts components such as `<unraid-downgrade-os>` inside a `<p>`. When a browser
+loads the saved page, it closes that `<p>` early and the component loses its
+`unapi` class. The symptom is very large icons. Change the `<p>` to a `<div>`.
+
 ## Compare and check
 
 Add `?theme=hotline&ref=origin/develop` to a page to see another theme, or the
@@ -125,6 +132,22 @@ variable controls it.
   Expand rows and open popups before you save a page.
 - Plugin stylesheets load after the custom CSS. A rule with the same
   specificity needs `!important`.
+
+Update OS, Registration, Log Viewer, the user menu and notifications are Vue
+components inside `.unapi`. Their variables hold only the numbers for `hsl()`, such as
+`24 100% 50%`. The theme sets them to `from <color> h s l`, which makes
+`hsl(from <color> h s l)`. Their stylesheet loads last, so the block uses
+`.unapi.unapi` to win.
+
+Unraid sets `--header-text-primary` and `--header-text-secondary` only if the user
+picks header colors in Display Settings, or uses the White base theme. To test the
+default header, remove both from the `unraid-theme-css-vars` style in a saved page.
+
+To find colors that the theme does not control, list the variables in the saved
+stylesheets that have a fixed color, and remove the names in `unraid-base.css`. Test with
+Catppuccin Latte too. Black boxes are easy to miss in a dark theme.
+Hover over cards, menu items and links as well. Some of Unraid's orange colors only
+show on hover.
 
 Stable CA and the beta have different markup and variables. Check both. The
 stable theming has only run on a page built from the 2026.12.29c template and
