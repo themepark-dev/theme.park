@@ -284,6 +284,24 @@ pre {
     :root[class*="Theme--"] .unapi .border-gray-200 {
         border-color: var(--tp-outline-color);
     }
+
+    /* Hover colors that Unraid sets to orange */
+    :root[class*="Theme--"] .unapi [class*="hover:shadow-orange"] {
+        --tw-shadow-color: rgba(var(--accent-color), .5);
+    }
+
+    :root[class*="Theme--"] .unapi [class*="hover:text-orange-dark"]:is(:hover, :focus) {
+        color: var(--link-color-hover);
+    }
+
+    :root[class*="Theme--"] .unapi :is(.dropdown-item-hover, .dropdown-item-emphasized):is(:hover, :focus) {
+        color: hsl(var(--primary-foreground));
+        background: hsl(var(--primary));
+    }
+
+    :root[class*="Theme--"] .unapi :is(.dropdown-item-hover, .dropdown-item-emphasized):is(:hover, :focus) svg {
+        color: inherit;
+    }
 }
 
 .nav-tile {

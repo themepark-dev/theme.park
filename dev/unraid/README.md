@@ -138,6 +138,8 @@ default header, remove both from the `unraid-theme-css-vars` style in a saved pa
 To find colors that the theme does not control, list the variables in the saved
 stylesheets that have a fixed color, and remove the names in `unraid-base.css`. Test with
 Catppuccin Latte too. Black boxes are easy to miss in a dark theme.
+Hover over cards, menu items and links as well. Some of Unraid's orange colors only
+show on hover.
 
 Stable CA and the beta have different markup and variables. Check both. The
 stable theming has only run on a page built from the 2026.12.29c template and
