@@ -17,6 +17,95 @@
     --inverse-text-color: var(--text);
 }
 
+/* Unraid 7 takes its colors from CSS variables. The Compose plugin and the new
+   Community Applications (CA) reuse them, so most of the theming happens here. */
+
+/* A solid color for popups and sticky bars. Some themes set --drop-down-menu-bg
+   to a gradient, which is not a valid color. Those get the initial value. */
+@property --tp-surface-color {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #202020;
+}
+
+:root {
+    --tp-surface-color: var(--drop-down-menu-bg);
+    --tp-border-color: color-mix(in srgb, var(--text) 15%, transparent);
+
+    /* Text */
+    --text-color: var(--text);
+    --alt-text-color: color-mix(in srgb, var(--text) 65%, transparent);
+    --disabled-text-color: color-mix(in srgb, var(--text) 50%, transparent);
+    --link-text-color: var(--link-color);
+
+    /* Solid surfaces */
+    --background-color: var(--tp-surface-color);
+    --opac-background-color: var(--tp-surface-color);
+    --mild-background-color: var(--tp-surface-color);
+    --focus-input-bg-color: var(--transparency-dark-25);
+
+    /* Cards and tables that show the page background */
+    --dashboard-background-color: transparent;
+    --shade-bg-color: var(--transparency-dark-15);
+    --table-background-color: var(--transparency-dark-25);
+    --table-header-background-color: var(--transparency-dark-25);
+    --dynamix-tablesorter-thead-th-bg-color: var(--transparency-dark-25);
+    --dynamix-tablesorter-tbody-row-bg-color: transparent;
+    --dynamix-tablesorter-tbody-row-alt-bg-color: var(--transparency-dark-25);
+
+    /* Borders */
+    --border-color: var(--tp-border-color);
+    --table-border-color: var(--tp-border-color);
+    --dynamix-tablesorter-thead-row-border-color: var(--tp-border-color);
+    --dynamix-tablesorter-tbody-row-border-color: var(--tp-border-color);
+
+    /* Accent */
+    --brand-orange: rgb(var(--accent-color));
+    --dynamix-tooltipster-sidetip-box-border-color: rgb(var(--accent-color));
+
+    /* Tooltips and search suggestions */
+    --dynamix-tooltipster-sidetip-bg-from: var(--tp-surface-color);
+    --dynamix-tooltipster-sidetip-bg-to: var(--tp-surface-color);
+    --dynamix-tooltipster-sidetip-content-text-color: var(--text);
+    --dynamix-awesomplete-text-color: var(--text);
+    --dynamix-awesomplete-list-bg-color: var(--tp-surface-color);
+    --dynamix-awesomplete-list-bg-from-color: var(--tp-surface-color);
+    --dynamix-awesomplete-list-before-bg-color: var(--tp-surface-color);
+}
+
+/* Unraid and its plugins set these per base theme, so :root alone loses. */
+:root[class*="Theme--"] {
+    --dynamix-filetree-bg-color: var(--tp-surface-color);
+    --update-container-file-tree-background: var(--tp-surface-color);
+    --vm-machines-file-tree-background: var(--tp-surface-color);
+    --useredit-dropbox-bg-color: var(--transparency-dark-25);
+    --useredit-dropbox-border-color: var(--tp-border-color);
+    --dynamix-jquery-ui-text-color: var(--text);
+    --dynamix-jquery-ui-border-color: var(--tp-border-color);
+    --dynamix-jquery-ui-header-background: var(--tp-surface-color);
+    --dynamix-jquery-ui-header-color: var(--text-hover);
+    --dynamix-jquery-ui-content-background: var(--tp-surface-color);
+    --dynamix-jquery-ui-content-color: var(--text);
+    --dynamix-jquery-ui-active-background: var(--transparency-dark-25);
+    --dynamix-jquery-ui-dropcontainer-background: var(--tp-surface-color);
+    --dynamix-jquery-ui-button-text-color: var(--text);
+    --dynamix-jquery-ui-button-background-start: var(--button-color);
+    --dynamix-jquery-ui-button-background-end: var(--button-color);
+    --dynamix-jquery-ui-button-hover-color: var(--button-text-hover);
+
+    /* Stable CA has its own palette */
+    --template-background: var(--transparency-dark-25);
+    --template-hover-background: var(--transparency-dark-45);
+    --sidebar-background: var(--tp-surface-color);
+    --sidebar-text: var(--text);
+    --ca-legacy-background-color: var(--tp-surface-color);
+    --unraid-66-color: rgb(var(--accent-color));
+    --support-popup-background: var(--button-color);
+    --support-popup-text: var(--button-text);
+    --ca-overlay-color: transparent;
+    --ca-shadow-color: rgba(var(--accent-color), .5);
+}
+
 * {
     outline: none;
 }
@@ -104,6 +193,17 @@ pre {
     border-radius: 0px 0px 0px 25px;
 }
 
+/* Update badge next to the OS version */
+.unapi .header-update-status {
+    color: var(--button-text) !important;
+    background: var(--button-color) !important;
+}
+
+.unapi .header-update-status:hover {
+    color: var(--button-text-hover) !important;
+    background: var(--button-color-hover) !important;
+}
+
 .nav-tile {
     background-color: var(--transparency-dark-50);
     overflow-x: auto;
@@ -163,6 +263,7 @@ table.share_status.dashboard tbody {
     border: 1px solid var(--transparency-light-15);
 }
 
+table.dashboard tbody,
 span.outer.solid {
     background-color: transparent;
 }
@@ -225,6 +326,12 @@ table.tablesorter thead tr .tablesorter-headerDesc {
 
 table.disk_status tbody tr:nth-child(even) {
     background: var(--transparency-dark-25);
+}
+
+/* Unassigned Devices plugin */
+table:is(.usb_mounts, .samba_mounts, .usb_absent) thead tr:first-child td,
+table:is(.usb_mounts, .samba_mounts, .usb_absent) tbody tr:nth-child(even) {
+    background: var(--transparency-dark-25) !important;
 }
 
 table.disk_status thead tr:last-child {
@@ -637,6 +744,51 @@ span .maxPerPage {
 #searchBox,
 .searchSubmit {
     background: var(--transparency-light-05) !important;
+}
+
+/* CA category menu and Show More cards. The phone menu covers the page, so it stays solid. */
+.ca_homeTemplates .ca_homeMoreCard {
+    background: var(--transparency-dark-25) !important;
+}
+
+.ca_homeTemplates .ca_homeMoreCard:hover,
+.ca_homeTemplates .ca_homeMoreCard:focus-visible {
+    background: var(--transparency-dark-45) !important;
+}
+
+@media (min-width: 768px) {
+    .menuItems {
+        background: var(--transparency-dark-25) !important;
+    }
+}
+
+/* Stable CA scrolls the page under its search row, so the row repeats the page background.
+   The beta keeps its see-through row. Only the beta has .caSearchRowButtons. */
+.searchAreaHolder .searchArea:not(:has(.caSearchRowButtons)) {
+    background: var(--main-bg-color);
+    background-repeat: repeat, no-repeat;
+    background-attachment: fixed, fixed;
+    background-position: center center, center center;
+    background-size: auto, cover;
+    -webkit-background-size: auto, cover;
+    -moz-background-size: auto, cover;
+    -o-background-size: auto, cover;
+}
+
+#sidenavContent .popupDescription,
+#sidenavContent .popupRepoDescription {
+    color: var(--text) !important;
+    background: color-mix(in srgb, var(--text) 8%, transparent) !important;
+}
+
+.popupStickyActions > .actionsInstall {
+    color: var(--button-text) !important;
+    background: var(--button-color) !important;
+}
+
+.popupStickyActions > .actionsInstall:hover {
+    color: var(--button-text-hover) !important;
+    background: var(--button-color-hover) !important;
 }
 
 /* CA slide in menu */
